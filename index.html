@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masjid Meeqat App</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#022c22;
+  color:#fff;
+  text-align:center;
+}
+
+/* Header */
+header{
+  background:#014d3b;
+  padding:15px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* Sliding Bar */
+.marquee{
+  background:#0b5f4a;
+  padding:8px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  animation:slide 15s linear infinite;
+}
+@keyframes slide{
+  from{transform:translateX(0);}
+  to{transform:translateX(-100%);}
+}
+
+/* Container */
+.container{
+  padding:15px;
+}
+
+/* Card */
+.card{
+  background:#014d3b;
+  margin:12px 0;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+/* Clock */
+#clock{
+  font-size:28px;
+  margin-top:5px;
+}
+
+/* Prayer Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #0b5f4a;
+}
+
+/* Select */
+select{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin-top:8px;
+}
+
+/* Quran */
+.ayah{
+  font-size:18px;
+  margin-bottom:8px;
+}
+.urdu{
+  font-size:15px;
+  color:#d4f5ea;
+}
+</style>
+</head>
+
+<body>
+
+<header>🕌 Masjid Meeqat</header>
+
+<div class="marquee">
+  <span>Jummah Prayer at 1:30 PM • Please maintain silence inside Masjid • Donate generously</span>
+</div>
+
+<div class="container">
+
+  <!-- Masjid Selector -->
+  <div class="card">
+    <h3>Select Masjid</h3>
+    <select id="masjidSelect" onchange="loadMasjid()">
+      <option value="0">Masjid Noor</option>
+      <option value="1">Masjid Rahman</option>
+      <option value="2">Masjid Madina</option>
+    </select>
+  </div>
+
+  <!-- Clock -->
+  <div class="card">
+    <h3>Current Time</h3>
+    <div id="clock">--:--:--</div>
+    <div id="hijri">Hijri Date</div>
+  </div>
+
+  <!-- Prayer Times -->
+  <div class="card">
+    <h3>Prayer Times</h3>
+    <table>
+      <tr><th>Prayer</th><th>Time</th></tr>
+      <tr><td>Fajr</td><td id="fajr"></td></tr>
+      <tr><td>Zuhr</td><td id="zuhr"></td></tr>
+      <tr><td>Asr</td><td id="asr"></td></tr>
+      <tr><td>Maghrib</td><td id="maghrib"></td></tr>
+      <tr><td>Isha</td><td id="isha"></td></tr>
+    </table>
+  </div>
+
+  <!-- Quran Ayah -->
+  <div class="card">
+    <h3>Daily Quran Ayah</h3>
+    <div class="ayah">
+      إِنَّ مَعَ الْعُسْرِ يُسْرًا
+    </div>
+    <div class="urdu">
+      بے شک ہر مشکل کے ساتھ آسانی ہے۔
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* Clock */
+function updateClock(){
+  let now = new Date();
+  let h = String(now.getHours()).padStart(2,'0');
+  let m = String(now.getMinutes()).padStart(2,'0');
+  let s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById("clock").innerText = h+":"+m+":"+s;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* Hijri (Approx) */
+function hijriDate(){
+  const today = new Date();
+  const hijri = Math.floor((today - new Date(622,6,16)) / (1000*60*60*24*29.53));
+  document.getElementById("hijri").innerText = "Hijri Date (Approx)";
+}
+hijriDate();
+
+/* Masjid Data */
+const masjids = [
+  {fajr:"5:10 AM",zuhr:"1:20 PM",asr:"4:45 PM",maghrib:"6:30 PM",isha:"8:00 PM"},
+  {fajr:"5:00 AM",zuhr:"1:15 PM",asr:"4:40 PM",maghrib:"6:25 PM",isha:"7:55 PM"},
+  {fajr:"5:20 AM",zuhr:"1:30 PM",asr:"4:50 PM",maghrib:"6:35 PM",isha:"8:10 PM"}
+];
+
+function loadMasjid(){
+  let m = masjids[document.getElementById("masjidSelect").value];
+  fajr.innerText = m.fajr;
+  zuhr.innerText = m.zuhr;
+  asr.innerText = m.asr;
+  maghrib.innerText = m.maghrib;
+  isha.innerText = m.isha;
+}
+loadMasjid();
+</script>
+
+</body>
+</html>
